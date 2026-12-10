@@ -35,11 +35,18 @@ while True:
         context += f"[{meta['source']} 第{meta['chunk']}块]\n{doc}\n\n"
 
     # ④ 交给 DeepSeek 回答
-    response = llm.chat.completions.create(
+        stream = llm.chat.completions.create(
         model="deepseek-flash",
         messages=[
             {"role": "system", "content": SYSTEM_PROMPT},
             {"role": "user", "content": f"【参考资料】\n{context}\n【问题】\n{question}"},
         ],
+        stream=True,   # 开启流式输出
     )
-    print("\n回答：", response.choices[0].message.content)
+
+    print("\n回答：", end="")
+    for chunk in stream:
+        piece = chunk.choices[0].delta.content
+        if piece:
+            print(piece, end="", flush=True)
+    print()
