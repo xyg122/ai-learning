@@ -31,6 +31,7 @@ while True:
 
     # 把 AI 的回答也加入聊天记录
     messages.append({"role": "assistant", "content": reply})
+    
 
     print("AI：", reply)
     print(f"[本轮 token：输入 {response.usage.prompt_tokens}，输出 {response.usage.completion_tokens}]")
